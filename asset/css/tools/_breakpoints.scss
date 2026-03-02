@@ -1,14 +1,16 @@
+@use 'sass:map';
+
 $_breakpoints: (
-  'sm': 576px,
-  'md': 768px,
-  'lg': 992px,
-  'xl': 1200px,
-  'xxl': 1400px,
+  'mobile': 576px,
+  'tablet-portrait': 768px,
+  'tablet-landscape': 992px,
+  'desktop': 1200px,
+  'desktop-large': 1400px,
 ) !default;
 
 @mixin breakpoint-up($name) {
-  @if map-has-key($_breakpoints, $name) {
-    @media (min-width: map-get($_breakpoints, $name)) {
+  @if map.has-key($_breakpoints, $name) {
+    @media (min-width: map.get($_breakpoints, $name)) {
       @content;
     }
   } @else {
@@ -17,8 +19,8 @@ $_breakpoints: (
 }
 
 @mixin breakpoint-down($name) {
-  @if map-has-key($_breakpoints, $name) {
-    @media (max-width: (map-get($_breakpoints, $name) - 0.02px)) {
+  @if map.has-key($_breakpoints, $name) {
+    @media (max-width: (map.get($_breakpoints, $name) - 0.02px)) {
       @content;
     }
   } @else {
