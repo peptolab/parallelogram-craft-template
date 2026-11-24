@@ -3,9 +3,7 @@
 {% set asset = block.image.one() %}
 
                 <figure class="checkerboard__panel--asset">
-                    <picture class="checkerboard__panel--media">
-                        <img src="{{ asset.url }}" alt="{{ asset.title }}" loading="lazy">
-                    </picture>
+                    {{ asset.picture('half', { pictureClass: 'checkerboard__panel--media' }) }}
                 </figure>
 {% endif %}
                 <div class="checkerboard__container checkerboard__container--{{ block.layout | default('regular') }}">

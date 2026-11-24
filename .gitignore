@@ -6,3 +6,4 @@
 /web/cms
 /config/license.key
 .DS_Store
+/web/asset/variant

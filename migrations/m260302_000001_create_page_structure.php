@@ -12,6 +12,7 @@ use craft\models\Section_SiteSettings;
 use craft\models\Volume;
 use craft\fieldlayoutelements\CustomField;
 use craft\fieldlayoutelements\entries\EntryTitleField;
+use craft\helpers\StringHelper;
 
 class m260302_000001_create_page_structure extends Migration
 {
@@ -165,8 +166,8 @@ class m260302_000001_create_page_structure extends Migration
         // --- SEO Field ---
 
         $seoField = null;
-        if (Craft::$app->plugins->isPluginInstalled('seomatic')) {
-            $seoField = $this->_field(\nystudio107\seomatic\fields\SeoSettings::class, 'SEO', 'seo');
+        if (Craft::$app->plugins->isPluginInstalled('p-seo')) {
+            $seoField = $this->_field(\parallelogram\seo\fields\SeoField::class, 'SEO', 'pSeo');
         }
 
         // --- Page Entry Type (multi-tab layout) ---
@@ -264,11 +265,26 @@ class m260302_000001_create_page_structure extends Migration
             throw new \RuntimeException('Could not save Homepage section');
         }
 
+        // --- Main menu (Parallelogram Nav keeps menus under pNav.menus) ---
+
+        if (Craft::$app->plugins->isPluginInstalled('p-nav') && !$this->_menuUid('mainMenu')) {
+            Craft::$app->getProjectConfig()->set(
+                'pNav.menus.' . StringHelper::UUID(),
+                ['handle' => 'mainMenu', 'name' => 'Main menu'],
+                'Create the main menu',
+            );
+        }
+
         return true;
     }
 
     public function safeDown(): bool
     {
+        $menuUid = $this->_menuUid('mainMenu');
+        if ($menuUid) {
+            Craft::$app->getProjectConfig()->remove("pNav.menus.{$menuUid}");
+        }
+
         $homepage = Craft::$app->getEntries()->getSectionByHandle('homepage');
         if ($homepage) {
             Craft::$app->getEntries()->deleteSection($homepage);
@@ -280,7 +296,7 @@ class m260302_000001_create_page_structure extends Migration
         }
 
         $fieldHandles = [
-            'contentBlock', 'accordionItems', 'slides', 'seo', 'form',
+            'contentBlock', 'accordionItems', 'slides', 'pSeo', 'form',
             'heading', 'description', 'image', 'caption', 'imageAlignment',
             'callToAction', 'linkedAction', 'theme', 'size', 'layout',
         ];
@@ -383,6 +399,20 @@ class m260302_000001_create_page_structure extends Migration
             );
         }
         return $field;
+    }
+
+    /**
+     * The UID of the Nav menu with this handle, or null when there's none.
+     */
+    private function _menuUid(string $handle): ?string
+    {
+        foreach ((array) Craft::$app->getProjectConfig()->get('pNav.menus') as $uid => $menu) {
+            if (($menu['handle'] ?? null) === $handle) {
+                return (string) $uid;
+            }
+        }
+
+        return null;
     }
 
     private function _customField(\craft\base\FieldInterface $field): CustomField

@@ -1,8 +1,4 @@
-{% set activeNode = craft.navigation.getActiveNode({ handle: 'mainMenu' }) %}
-{% set nodes = craft.navigation.nodes()
-    .handle('mainMenu')
-    .level(1)
-    .all() %}
+{% set nodes = craft.pNav.tree('mainMenu') %}
         <header class="navbar" id="navbar-navigation">
 
             <div class="navbar__menu">

@@ -1,17 +1,119 @@
-dateModified: 1770603066
+dateModified: 1795480351
 email:
   fromEmail: noreply@example.com
-  fromName: My Site
+  fromName: 'My Site'
   transportType: craft\mail\transportadapters\Sendmail
+fs:
+  variants:
+    hasUrls: true
+    name: 'Image variants'
+    settings:
+      path: '@webroot'
+    type: craft\fs\Local
+    url: '@web'
 meta:
   __names__:
-    717e1d41-2c73-45ec-94d4-93611f03fdf4: My Site # My Site
-    8192302a-2e73-49c8-8e08-4cc9c11fe7fb: My Site # My Site
+    717e1d41-2c73-45ec-94d4-93611f03fdf4: 'My Site' # My Site
+    8192302a-2e73-49c8-8e08-4cc9c11fe7fb: 'My Site' # My Site
 plugins:
-  navigation:
+  p-cache:
     edition: standard
     enabled: true
-    schemaVersion: 2.1.2
+    schemaVersion: 0.1.0
+  p-criticalcss:
+    edition: standard
+    enabled: true
+    schemaVersion: 0.1.0
+  p-images:
+    edition: standard
+    enabled: true
+    schemaVersion: 0.1.0
+    settings:
+      lazysrcByDefault: true
+      sizeSets:
+        __assoc__:
+          -
+            - carousel
+            -
+              __assoc__:
+                -
+                  - widths
+                  -
+                    - 480
+                    - 768
+                    - 1024
+                    - 1440
+                    - 1920
+                -
+                  - sizes
+                  - 100vw
+                -
+                  - ratio
+                  - '16:9'
+                -
+                  - mode
+                  - crop
+                -
+                  - formats
+                  -
+                    - avif
+                    - jpg
+          -
+            - full
+            -
+              __assoc__:
+                0:
+                  - widths
+                  -
+                    - 480
+                    - 768
+                    - 1024
+                    - 1440
+                    - 1920
+                    - 2560
+                1:
+                  - sizes
+                  - 100vw
+                3:
+                  - mode
+                  - fit
+                4:
+                  - formats
+                  -
+                    - avif
+                    - jpg
+          -
+            - half
+            -
+              __assoc__:
+                0:
+                  - widths
+                  -
+                    - 480
+                    - 768
+                    - 960
+                    - 1280
+                1:
+                  - sizes
+                  - '(min-width: 768px) 50vw, 100vw'
+                3:
+                  - mode
+                  - fit
+                4:
+                  - formats
+                  -
+                    - avif
+                    - jpg
+      variantFilesystem: variants
+      variantPrefix: asset/variant
+  p-nav:
+    edition: standard
+    enabled: true
+    schemaVersion: 0.1.0
+  p-seo:
+    edition: standard
+    enabled: true
+    schemaVersion: 0.1.0
   social-share:
     edition: standard
     enabled: true
@@ -19,8 +121,8 @@ plugins:
 system:
   edition: solo
   live: true
-  name: My Site
-  schemaVersion: 5.9.0.8
+  name: 'My Site'
+  schemaVersion: 5.12.0.2
   timeZone: Australia/Sydney
 users:
   allowPublicRegistration: false

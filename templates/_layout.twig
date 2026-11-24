@@ -1,3 +1,8 @@
+{#
+ # The page's content renders first, so its templates can call seo.set() and
+ # seo.schema() before seo() writes the head.
+ #}
+{% set content %}{% block content %}{% endblock %}{% endset %}
 <!doctype html>
 
 <html lang="en">
@@ -8,8 +13,7 @@
 
 {% include '_header' %}
 
-{% block content %}
-{% endblock %}
+{{ content }}
 
         <script async defer src="/asset/js/app.js"></script>
 

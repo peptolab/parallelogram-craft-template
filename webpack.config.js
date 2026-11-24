@@ -5,6 +5,9 @@ const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 module.exports = {
     mode: 'production',
     entry: {
+        inline: [
+            './asset/css/inline.scss'
+        ],
         app: [
             './asset/js/core/App.js',
             './asset/js/app.js',

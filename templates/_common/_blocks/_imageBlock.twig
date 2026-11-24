@@ -8,9 +8,10 @@
 {% for asset in images %}
 
                         <figure class="image__asset">
-                            <picture class="image__asset--media">
-                                <img src="{{ asset.url }}" alt="{{ asset.title }}" loading="{{ loop.index0 ? 'lazy' }}">
-                            </picture>
+                            {{ asset.picture(images | length > 1 ? 'half' : 'full', {
+                                pictureClass: 'image__asset--media',
+                                priority: loop.first,
+                            }) }}
 {% if block.caption %}
                             <figcaption class="image__asset--caption html">{{ block.caption }}</figcaption>
 {% endif %}

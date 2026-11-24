@@ -4,7 +4,8 @@ A starter project for Craft CMS 5 with a webpack build pipeline, SCSS, and [@par
 
 ## Requirements
 
-- PHP 8.2+
+- PHP 8.3+
+- SSH access to the `parallelogram-dev` GitHub repositories (the Parallelogram plugins install from their tags with git)
 - Composer
 - Node.js 20+
 - MySQL 8.0+ or PostgreSQL 13+
@@ -21,6 +22,16 @@ This will:
 1. Install Composer and npm dependencies
 2. Copy `.env.example.dev` to `.env`
 3. Run the Craft setup wizard (database, admin account)
+
+## Parallelogram plugins
+
+The site starts on the Parallelogram suite:
+
+- **SEO**: `{{ seo() }}` in `_meta.twig` writes the title, meta tags and JSON-LD. `_layout.twig` renders the page's content first, so entry templates can call `seo.set()` and `seo.schema()`. Pages get an SEO field from the setup migration. Fill in the site's identity under SEO's settings after setup.
+- **Nav**: the setup migration creates the **Main menu**, read in `_header.twig` with `craft.pNav.tree('mainMenu')`.
+- **Images**: the image blocks call `asset.picture()` with the `full`, `half` and `carousel` size sets (AVIF with a JPEG fallback), lazy-loaded by ParallelogramJS's Lazysrc, started in `asset/js/core/App.js`. Variants are written to `web/asset/variant` (git-ignored). Adjust the size sets to the design under Images' settings.
+- **Critical CSS**: `asset/css/inline.scss` builds `web/asset/css/inline.css`, inlined with `{% criticalcss %}`; the full stylesheet loads with `{% deferredcss %}`.
+- **Cache**: on in production only (`config/p-cache.php`). Set up the server with `php craft p-cache/nginx` when the site goes live, and turn on `edgeCaching` if Cloudflare caches its HTML. `asyncCsrfInputs` is on in `config/general.php`, so forms on cached pages get each visitor's own CSRF token.
 
 ## Commands
 

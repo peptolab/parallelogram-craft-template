@@ -4,11 +4,12 @@
         <meta name="msapplication-TileColor" content="#da532c">
         <meta name="theme-color" content="#ffffff">
 
-        {% block title %}<title>{{ siteName }}</title>{% endblock %}
+        {{ seo() }}
 
         <style type="text/css" media="screen">
             html.js [data-reveal] { animation-play-state: paused; }
         </style>
+        {% criticalcss 'asset/css/inline' %}
 
         <script type="text/javascript">
             document.getElementsByTagName("html")[0].className += " js";
@@ -16,5 +17,5 @@
 
         <link rel="icon" href="/favicon.ico" sizes="any">
 
-        <link rel="stylesheet" href="/asset/css/app.css">
+        {% deferredcss 'asset/css/app' %}
     </head>

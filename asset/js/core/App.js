@@ -1,10 +1,13 @@
+import Lazysrc from '@parallelogram-js/core/components/Lazysrc';
+
 class App {
     constructor() {
         this.init();
     }
 
     init() {
-        console.log('App initialized');
+        this.lazysrc = new Lazysrc({});
+        this.lazysrc.update(document);
     }
 }
 

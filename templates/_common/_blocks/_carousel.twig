@@ -17,9 +17,10 @@
 {% if asset %}
 
                     <figure class="carousel__slide">
-                        <picture class="carousel__slide--media">
-                            <img src="{{ asset.url }}" alt="{{ asset.title }}" loading="{{ loop.index0 ? 'lazy' }}">
-                        </picture>
+                        {{ asset.picture('carousel', {
+                            pictureClass: 'carousel__slide--media',
+                            priority: loop.first,
+                        }) }}
 {% if slide.caption %}
                         <figcaption class="carousel__slide--caption html">{{ slide.caption }}</figcaption>
 {% endif %}
