@@ -5110,16 +5110,16 @@
         },
         {
             "name": "parallelogram/craft-seo",
-            "version": "v0.1.5",
+            "version": "v0.1.7",
             "source": {
                 "type": "git",
                 "url": "git@github.com:parallelogram-dev/parallelogram-craft-seo.git",
-                "reference": "a0b848541c4520ef06b009708d3111167b823e2c"
+                "reference": "608287a2ab492c3f9f5e4a013a591ceda5e58502"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/parallelogram-dev/parallelogram-craft-seo/zipball/a0b848541c4520ef06b009708d3111167b823e2c",
-                "reference": "a0b848541c4520ef06b009708d3111167b823e2c",
+                "url": "https://api.github.com/repos/parallelogram-dev/parallelogram-craft-seo/zipball/608287a2ab492c3f9f5e4a013a591ceda5e58502",
+                "reference": "608287a2ab492c3f9f5e4a013a591ceda5e58502",
                 "shasum": ""
             },
             "require": {
@@ -5199,7 +5199,7 @@
                 "source": "https://github.com/parallelogram-dev/parallelogram-craft-seo",
                 "docs": "https://github.com/parallelogram-dev/parallelogram-craft-seo#readme"
             },
-            "time": "2026-11-24T00:36:34+00:00"
+            "time": "2026-11-25T10:01:09+00:00"
         },
         {
             "name": "php-http/discovery",
