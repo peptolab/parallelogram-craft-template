@@ -4870,16 +4870,16 @@
         },
         {
             "name": "parallelogram/craft-images",
-            "version": "v0.1.2",
+            "version": "v0.1.3",
             "source": {
                 "type": "git",
                 "url": "git@github.com:parallelogram-dev/parallelogram-craft-images.git",
-                "reference": "4c95f4cde97a2af1bd59752cedf6ba2696c693b6"
+                "reference": "e4fa13607c2f9844e645417d4cc18b09b10d9f80"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/parallelogram-dev/parallelogram-craft-images/zipball/4c95f4cde97a2af1bd59752cedf6ba2696c693b6",
-                "reference": "4c95f4cde97a2af1bd59752cedf6ba2696c693b6",
+                "url": "https://api.github.com/repos/parallelogram-dev/parallelogram-craft-images/zipball/e4fa13607c2f9844e645417d4cc18b09b10d9f80",
+                "reference": "e4fa13607c2f9844e645417d4cc18b09b10d9f80",
                 "shasum": ""
             },
             "require": {
@@ -4962,7 +4962,7 @@
                 "source": "https://github.com/parallelogram-dev/parallelogram-craft-images",
                 "docs": "https://github.com/parallelogram-dev/parallelogram-craft-images#readme"
             },
-            "time": "2026-11-23T05:09:52+00:00"
+            "time": "2026-11-25T02:46:02+00:00"
         },
         {
             "name": "parallelogram/craft-kit",
