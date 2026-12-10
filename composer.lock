@@ -5018,16 +5018,16 @@
         },
         {
             "name": "parallelogram/craft-nav",
-            "version": "v0.1.0",
+            "version": "v0.1.1",
             "source": {
                 "type": "git",
                 "url": "git@github.com:parallelogram-dev/parallelogram-craft-nav.git",
-                "reference": "6497b05ad94b1612726597e1d0536787f47be964"
+                "reference": "676055040ac4f808fd1313e2a3866e22fe6c3de4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/parallelogram-dev/parallelogram-craft-nav/zipball/6497b05ad94b1612726597e1d0536787f47be964",
-                "reference": "6497b05ad94b1612726597e1d0536787f47be964",
+                "url": "https://api.github.com/repos/parallelogram-dev/parallelogram-craft-nav/zipball/676055040ac4f808fd1313e2a3866e22fe6c3de4",
+                "reference": "676055040ac4f808fd1313e2a3866e22fe6c3de4",
                 "shasum": ""
             },
             "require": {
@@ -5106,7 +5106,7 @@
                 "source": "https://github.com/parallelogram-dev/parallelogram-craft-nav",
                 "docs": "https://github.com/parallelogram-dev/parallelogram-craft-nav#readme"
             },
-            "time": "2026-11-23T05:09:52+00:00"
+            "time": "2026-12-09T22:14:03+00:00"
         },
         {
             "name": "parallelogram/craft-seo",
